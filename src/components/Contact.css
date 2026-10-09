@@ -1,0 +1,63 @@
+.contact__card {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 44px 36px;
+  text-align: center;
+}
+
+.contact__email {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.contact__email-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(183, 110, 121, 0.1);
+  color: var(--gold-500);
+  font-size: 1.1rem;
+}
+
+.contact__email-text {
+  font-size: 1.05rem;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.contact__copy {
+  background: none;
+  border: 1px solid var(--glass-border);
+  color: var(--gold-500);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.contact__copy:hover {
+  border-color: var(--gold-500);
+}
+
+.contact__actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+@media (max-width: 480px) {
+  .contact__card {
+    padding: 32px 20px;
+  }
+}

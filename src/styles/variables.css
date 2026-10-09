@@ -1,0 +1,38 @@
+:root {
+  /* Classic white + rose gold luxury theme */
+  --navy-950: #f5e8e3; /* deepest blush surface — footer, preloader, outer edges */
+  --navy-900: #fbf4f0; /* page background */
+  --navy-800: #fdf2ed; /* warm bright blush — radial centers, highlight surfaces */
+  --navy-700: #f8e9e2; /* mid blush — profile frame, secondary surfaces */
+  --navy-600: #efd9d1; /* deepest reserve blush */
+
+  --gold-400: #e8b4b8; /* light rose gold */
+  --gold-500: #b76e79; /* primary rose gold accent */
+  --gold-600: #9c5560; /* deep rose gold */
+  --gold-glow: rgba(183, 110, 121, 0.28);
+
+  --text-primary: #2b2420;
+  --text-secondary: #6b5c56;
+  --text-muted: #a3928b;
+
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(183, 110, 121, 0.22);
+  --glass-border-hover: rgba(183, 110, 121, 0.55);
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+
+  --shadow-gold: 0 8px 32px rgba(183, 110, 121, 0.16);
+  --shadow-gold-strong: 0 12px 40px rgba(183, 110, 121, 0.3);
+
+  --font-heading: "Playfair Display", Georgia, serif;
+  --font-accent: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Alex Brush", cursive;
+  --font-body: "Poppins", system-ui, sans-serif;
+
+  --container-width: 1160px;
+  --section-pad-y: clamp(64px, 10vw, 120px);
+
+  color-scheme: light;
+}

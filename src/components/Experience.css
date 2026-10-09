@@ -1,0 +1,132 @@
+.timeline {
+  position: relative;
+  max-width: 760px;
+  margin: 0 auto;
+  padding-left: 48px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 19px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: linear-gradient(var(--gold-600), transparent);
+}
+
+.timeline__item {
+  position: relative;
+  margin-bottom: 40px;
+}
+
+.timeline__item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline__dot {
+  position: absolute;
+  left: -48px;
+  top: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--navy-900);
+  border: 2px solid var(--gold-500);
+  color: var(--gold-500);
+  font-size: 1rem;
+  box-shadow: var(--shadow-gold);
+}
+
+.timeline__dot--live::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid var(--gold-500);
+  animation: liveDotPulse 2s ease-out infinite;
+}
+
+@keyframes liveDotPulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.timeline__card {
+  padding: 26px 28px;
+}
+
+.timeline__card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.timeline__card-head h3 {
+  font-size: 1.2rem;
+  color: var(--text-primary);
+}
+
+.timeline__badge {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--gold-500);
+  color: #fff;
+  font-weight: 700;
+}
+
+.timeline__company {
+  color: var(--gold-500);
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+.timeline__period {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-bottom: 14px;
+}
+
+.timeline__points li {
+  position: relative;
+  padding-left: 18px;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  margin-bottom: 8px;
+}
+
+.timeline__points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold-500);
+}
+
+@media (max-width: 560px) {
+  .timeline {
+    padding-left: 38px;
+  }
+  .timeline__dot {
+    left: -38px;
+    width: 32px;
+    height: 32px;
+    font-size: 0.85rem;
+  }
+}

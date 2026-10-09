@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="sweater" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e8b4b8"/>
+      <stop offset="100%" stop-color="#b76e79"/>
+    </linearGradient>
+    <linearGradient id="screenCode" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b76e79"/>
+      <stop offset="100%" stop-color="#e8b4b8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- floor shadow -->
+  <ellipse cx="200" cy="362" rx="138" ry="16" fill="#9c5560" opacity="0.12"/>
+
+  <!-- potted plant (left) -->
+  <g opacity="0.95">
+    <path d="M96 340 L124 340 L120 310 L100 310 Z" fill="#9c5560"/>
+    <path d="M110 310 C90 300 85 265 108 245 C112 275 112 290 110 310 Z" fill="#cd8893"/>
+    <path d="M110 310 C130 295 138 262 116 240 C118 272 116 292 110 310 Z" fill="#b76e79"/>
+    <path d="M110 310 C105 285 112 260 110 235 C120 260 118 288 110 310 Z" fill="#9c5560"/>
+  </g>
+
+  <!-- coffee mug (right) -->
+  <g>
+    <path d="M276 300 Q276 322 296 322 Q316 322 316 300 Z" fill="#fdf2ed" stroke="#9c5560" stroke-width="3"/>
+    <path d="M314 304 Q328 304 328 312 Q328 320 314 318" fill="none" stroke="#9c5560" stroke-width="3"/>
+    <path d="M286 292 Q290 282 286 274" stroke="#cd8893" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.8"/>
+    <path d="M300 290 Q304 278 300 268" stroke="#cd8893" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.8"/>
+  </g>
+
+  <!-- crossed legs -->
+  <path d="M140 320 Q200 350 260 320 L254 338 Q200 362 146 338 Z" fill="#2b2420"/>
+  <path d="M150 316 Q200 338 250 316 L246 326 Q200 346 154 326 Z" fill="#6b5c56"/>
+
+  <!-- arms to keyboard -->
+  <path d="M162 232 Q140 258 156 284" stroke="#e8b4b8" stroke-width="22" fill="none" stroke-linecap="round"/>
+  <path d="M238 232 Q260 258 244 284" stroke="#b76e79" stroke-width="22" fill="none" stroke-linecap="round"/>
+  <circle cx="156" cy="288" r="11" fill="#c98f72"/>
+  <circle cx="244" cy="288" r="11" fill="#c98f72"/>
+
+  <!-- torso / sweater -->
+  <path d="M152 300 C150 240 165 198 200 196 C235 198 250 240 248 300 Z" fill="url(#sweater)"/>
+  <path d="M184 206 Q200 220 216 206 L212 196 Q200 204 188 196 Z" fill="#9c5560"/>
+
+  <!-- neck -->
+  <rect x="188" y="178" width="24" height="24" rx="8" fill="#c98f72"/>
+
+  <!-- head -->
+  <circle cx="200" cy="150" r="44" fill="#dba27f"/>
+
+  <!-- ears -->
+  <circle cx="156" cy="152" r="7" fill="#dba27f"/>
+  <circle cx="244" cy="152" r="7" fill="#dba27f"/>
+
+  <!-- hair back -->
+  <path d="M156 150 C150 210 158 250 168 268 C172 230 170 190 176 160 Z" fill="#2b2420"/>
+  <path d="M244 150 C250 210 242 250 232 268 C228 230 230 190 224 160 Z" fill="#2b2420"/>
+
+  <!-- hair top + bangs -->
+  <path d="M156 146 C150 100 174 70 200 70 C226 70 250 100 244 146 C240 118 224 128 200 128 C176 128 160 118 156 146 Z" fill="#3b2a22"/>
+  <circle cx="200" cy="64" r="16" fill="#3b2a22"/>
+
+  <!-- face -->
+  <circle cx="184" cy="152" r="4.2" fill="#2b2420"/>
+  <circle cx="216" cy="152" r="4.2" fill="#2b2420"/>
+  <path d="M190 168 Q200 176 210 168" stroke="#2b2420" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <circle cx="172" cy="162" r="6" fill="#e8b4b8" opacity="0.55"/>
+  <circle cx="228" cy="162" r="6" fill="#e8b4b8" opacity="0.55"/>
+
+  <!-- laptop base -->
+  <path d="M134 296 L266 296 L250 316 L150 316 Z" fill="#fdf2ed" stroke="#9c5560" stroke-width="2.5"/>
+  <!-- laptop screen -->
+  <path d="M150 230 L250 230 L256 296 L144 296 Z" fill="#2b2420"/>
+  <rect x="160" y="240" width="80" height="48" rx="3" fill="#fdf2ed"/>
+  <rect x="168" y="248" width="40" height="5" rx="2.5" fill="url(#screenCode)"/>
+  <rect x="168" y="258" width="58" height="5" rx="2.5" fill="#cd8893"/>
+  <rect x="168" y="268" width="30" height="5" rx="2.5" fill="url(#screenCode)"/>
+  <rect x="168" y="278" width="48" height="5" rx="2.5" fill="#cd8893"/>
+
+  <!-- floating accents -->
+  <text x="78" y="110" font-family="monospace" font-size="22" fill="#b76e79" opacity="0.7">&lt;/&gt;</text>
+  <text x="300" y="90" font-family="monospace" font-size="20" fill="#e8b4b8" opacity="0.8">{ }</text>
+  <text x="312" y="170" font-family="sans-serif" font-size="18" fill="#cd8893" opacity="0.7">✦</text>
+  <text x="66" y="200" font-family="sans-serif" font-size="14" fill="#e8b4b8" opacity="0.7">✦</text>
+</svg>

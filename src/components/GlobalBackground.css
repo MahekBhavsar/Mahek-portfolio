@@ -1,0 +1,58 @@
+.global-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(180deg, var(--navy-900) 0%, var(--navy-950) 100%);
+}
+
+.global-bg__blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+}
+
+.global-bg__blob--1 {
+  width: 480px;
+  height: 480px;
+  background: var(--gold-400);
+  opacity: 0.3;
+  top: -8%;
+  left: -10%;
+}
+
+.global-bg__blob--2 {
+  width: 420px;
+  height: 420px;
+  background: #f3d9b1;
+  opacity: 0.28;
+  top: 35%;
+  right: -12%;
+}
+
+.global-bg__blob--3 {
+  width: 460px;
+  height: 460px;
+  background: var(--gold-500);
+  opacity: 0.16;
+  bottom: -15%;
+  left: 15%;
+}
+
+.global-bg__blob--4 {
+  width: 360px;
+  height: 360px;
+  background: var(--gold-400);
+  opacity: 0.2;
+  bottom: -10%;
+  right: 10%;
+}
+
+.global-bg__grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(183, 110, 121, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(183, 110, 121, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}

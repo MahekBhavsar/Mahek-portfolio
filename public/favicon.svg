@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e8b4b8"/>
+      <stop offset="100%" stop-color="#9c5560"/>
+    </linearGradient>
+    <radialGradient id="bgGrad" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#fdf2ed"/>
+      <stop offset="100%" stop-color="#f5e8e3"/>
+    </radialGradient>
+  </defs>
+  <circle cx="32" cy="32" r="31" fill="url(#bgGrad)"/>
+  <circle cx="32" cy="32" r="29.5" fill="none" stroke="url(#goldGrad)" stroke-width="2"/>
+  <text x="32" y="43" font-family="'Playfair Display', Georgia, serif" font-weight="800" font-size="28" fill="#9c5560" text-anchor="middle">MB</text>
+</svg>

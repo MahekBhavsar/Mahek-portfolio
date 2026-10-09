@@ -1,0 +1,186 @@
+.education__grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 28px;
+  margin-bottom: 28px;
+}
+
+.education__card,
+.education__chart {
+  padding: 32px;
+}
+
+.education__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: rgba(183, 110, 121, 0.1);
+  color: var(--gold-500);
+  font-size: 1.5rem;
+  margin-bottom: 18px;
+}
+
+.education__card h3 {
+  font-size: 1.25rem;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+
+.education__institute {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+.education__university {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-bottom: 22px;
+}
+
+.education__stats {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+  padding-block: 18px;
+  border-top: 1px solid var(--glass-border);
+  border-bottom: 1px solid var(--glass-border);
+  margin-bottom: 18px;
+}
+
+.education__stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.education__stat-value {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--gold-500);
+}
+
+.education__stat-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.education__highlight {
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.education__chart-title {
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  margin-bottom: 28px;
+}
+
+.sgpa-chart {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  height: 180px;
+  gap: 10px;
+}
+
+.sgpa-chart__col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  height: 100%;
+}
+
+.sgpa-chart__value {
+  font-size: 0.78rem;
+  color: var(--gold-500);
+  font-weight: 600;
+}
+
+.sgpa-chart__track {
+  flex: 1;
+  width: 100%;
+  max-width: 28px;
+  display: flex;
+  align-items: flex-end;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.sgpa-chart__bar {
+  width: 100%;
+  background: linear-gradient(180deg, var(--gold-400), var(--gold-600));
+  border-radius: 6px 6px 0 0;
+}
+
+.sgpa-chart__label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.achievements {
+  padding: 32px;
+}
+
+.achievements__title {
+  font-size: 1.1rem;
+  color: var(--gold-500);
+  margin-bottom: 20px;
+}
+
+.achievements__list li {
+  display: flex;
+  gap: 14px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.achievements__list li:last-child {
+  border-bottom: none;
+}
+
+.achievements__icon {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(183, 110, 121, 0.1);
+  color: var(--gold-500);
+  font-size: 0.9rem;
+}
+
+.achievements__item-title {
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.achievements__item-meta {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+@media (max-width: 860px) {
+  .education__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .sgpa-chart {
+    height: 140px;
+  }
+}

@@ -1,0 +1,50 @@
+.floating-petals {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.floating-petals__petal,
+.floating-petals__sparkle {
+  position: absolute;
+  top: -8%;
+  opacity: 0;
+  animation-name: petalFall;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.floating-petals__petal {
+  background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
+  border-radius: 100% 0 100% 0;
+  box-shadow: 0 0 6px rgba(183, 110, 121, 0.25);
+}
+
+.floating-petals__sparkle {
+  color: var(--gold-400);
+  filter: drop-shadow(0 0 4px rgba(183, 110, 121, 0.3));
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.8;
+  }
+  92% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate(var(--drift), 115vh) rotate(260deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-petals {
+    display: none;
+  }
+}
