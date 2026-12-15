@@ -1,19 +1,27 @@
 import { motion } from "framer-motion";
+import { FiBriefcase, FiAward, FiCode, FiUsers } from "react-icons/fi";
 import { personal, stats } from "../data/content";
 import { useCountUp } from "../hooks/useCountUp";
 import "./About.css";
 
+// One icon per stat, in the same order as `stats` in content.js
+const STAT_ICONS = [FiBriefcase, FiAward, FiCode, FiUsers];
+
 function StatCard({ stat, index }) {
   const [ref, value] = useCountUp(stat.value);
+  const Icon = STAT_ICONS[index % STAT_ICONS.length];
   return (
     <motion.div
       ref={ref}
-      className="stat-card glass"
+      className="stat-card"
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.4 }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
     >
+      <span className="stat-card__icon" aria-hidden="true">
+        <Icon />
+      </span>
       <span className="stat-card__value">
         {value}
         {stat.suffix}
@@ -28,7 +36,6 @@ export default function About() {
     <section id="about" className="section about">
       <div className="container">
         <div className="section-head">
-          <span className="section-eyebrow">Get To Know Me</span>
           <h2 className="section-title">
             About <span>Me</span>
           </h2>

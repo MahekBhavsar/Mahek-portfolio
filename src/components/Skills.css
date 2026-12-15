@@ -1,79 +1,322 @@
-.skills__grid {
+.skills {
+  --font-display: "Bricolage Grotesque", var(--font-body);
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --wine-900: #211014;
+  --wine-800: #2b1519;
+  --wine-700: #4a2530;
+  --blush: #fbeff0;
+  --rose-300: #e8b4b8;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* the divider above already separates the sections, so trim the top gap */
+  padding-block: clamp(24px, 4vw, 48px) clamp(20px, 3vw, 32px);
+}
+
+.skills .section-head {
+  margin-bottom: 40px;
+}
+
+.skills .section-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+/* ---------- stage ---------- */
+.stage {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
-  margin-bottom: 24px;
+  grid-template-columns: 0.95fr 1.05fr;
+  align-items: center;
+  gap: clamp(16px, 3vw, 40px);
+  padding: clamp(24px, 4vw, 52px);
+  border-radius: 32px;
+  color: var(--blush);
+  background: radial-gradient(120% 90% at 12% 0%, var(--wine-700) 0%, var(--wine-800) 58%, var(--wine-900) 100%);
+  box-shadow: 0 30px 60px rgba(60, 24, 32, 0.3);
 }
 
-.skill-category {
-  padding: 30px;
+/* faint blueprint dot grid */
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse at 30% 50%, #000, transparent 75%);
+  mask-image: radial-gradient(ellipse at 30% 50%, #000, transparent 75%);
 }
 
-.skill-category__title {
-  font-size: 1.2rem;
-  color: var(--text-primary);
-  margin-bottom: 20px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--glass-border);
+/* ---------- 3D stack ---------- */
+.stack-scene {
+  position: relative;
+  align-self: stretch; /* fill the panel height so the stack centres against the whole panel */
+  min-height: 460px;
+  display: grid;
+  place-items: center;
+  perspective: 1300px;
 }
 
-.skill-chip-list {
+/* ground shadow */
+.stack-scene::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 44px;
+  width: 300px;
+  height: 70px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse, rgba(232, 180, 184, 0.28), transparent 70%);
+  filter: blur(8px);
+  z-index: -1;
+}
+
+.stack {
+  position: relative;
+  width: 250px;
+  height: 250px;
+  margin-top: 190px; /* optical centring: the slabs rise above their footprint */
+  transform-style: preserve-3d;
+  transform: rotateX(60deg) rotateZ(-40deg);
+}
+
+.plate {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--z) * 1px));
+  transition: transform 0.7s var(--ease-out);
+}
+
+.plate.is-active {
+  transform: translateZ(calc(var(--z) * 1px + 38px));
+}
+
+.plate__edge,
+.plate__top {
+  position: absolute;
+  inset: 0;
+  border-radius: 26px;
+}
+
+/* a dark copy a little below the top face reads as slab thickness */
+.plate__edge {
+  transform: translateZ(-10px);
+  background: #5a2b37;
+}
+
+.plate__top {
+  display: grid;
+  place-items: center;
+  font-size: 44px;
+  color: rgba(251, 239, 240, 0.62);
+  background: linear-gradient(135deg, rgba(232, 180, 184, 0.2), rgba(183, 110, 121, 0.4));
+  border: 1px solid rgba(232, 180, 184, 0.35);
+  transition: background 0.5s ease, border-color 0.5s ease, color 0.5s ease, box-shadow 0.5s ease;
+}
+
+.plate__top svg {
+  transform: rotate(40deg); /* undo the scene's Z rotation so the glyph sits upright on the slab */
+}
+
+.plate:hover .plate__top {
+  border-color: rgba(251, 239, 240, 0.7);
+}
+
+.plate.is-active .plate__top {
+  color: #6e3340;
+  background: linear-gradient(135deg, #f8d9dc, #d98c97);
+  border-color: #fff4f4;
+  box-shadow: 0 0 70px rgba(232, 180, 184, 0.55);
+}
+
+/* ---------- layer list ---------- */
+.layers {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.layer {
+  border-top: 1px solid rgba(251, 239, 240, 0.14);
+}
+
+.layer:last-child {
+  border-bottom: 1px solid rgba(251, 239, 240, 0.14);
+}
+
+.layer__btn {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+}
+
+.layer__btn:focus-visible {
+  outline: 2px solid var(--rose-300);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.layer__name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: rgba(251, 239, 240, 0.36);
+  transition: color 0.4s ease, transform 0.4s var(--ease-out);
+}
+
+.layer__btn:hover .layer__name {
+  color: rgba(251, 239, 240, 0.75);
+}
+
+.layer.is-open .layer__name {
+  color: #fff;
+}
+
+.layer__count {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(251, 239, 240, 0.4);
+  white-space: nowrap;
+}
+
+.layer.is-open .layer__count {
+  color: var(--rose-300);
+}
+
+.layer__panel {
+  overflow: hidden;
+}
+
+.layer__note {
+  max-width: 44ch;
+  margin: 0 0 18px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba(251, 239, 240, 0.72);
+}
+
+.layer__skills {
+  list-style: none;
+  margin: 0 0 26px;
+  padding: 0;
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
 }
 
-.skill-chip {
+.sticker {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 9px 16px;
-  border-radius: 999px;
-  font-size: 0.88rem;
+  gap: 10px;
+  padding: 9px 16px 9px 10px;
+  border-radius: 14px;
+  font-size: 0.9rem;
   font-weight: 500;
+  color: var(--blush);
+  background: rgba(251, 239, 240, 0.06);
+  border: 1px solid rgba(251, 239, 240, 0.14);
+  transition: transform 0.25s var(--ease-out), background 0.25s ease, border-color 0.25s ease;
+}
+
+.sticker__icon {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  font-size: 1.1rem;
+  color: var(--rose-300);
+  background: rgba(251, 239, 240, 0.08);
+  transition: color 0.25s ease, background 0.25s ease;
+}
+
+.sticker:hover {
+  transform: translateY(-3px) rotate(-1.5deg);
+  background: rgba(251, 239, 240, 0.12);
+  border-color: color-mix(in srgb, var(--brand, var(--rose-300)) 60%, transparent);
+}
+
+.sticker:hover .sticker__icon {
+  color: var(--brand, var(--rose-300));
+  background: color-mix(in srgb, var(--brand, var(--rose-300)) 16%, transparent);
+}
+
+/* ---------- soft skills ---------- */
+.soft {
+  margin-top: 36px;
+  text-align: center;
+}
+
+.soft__label {
+  display: block;
+  margin-bottom: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-600);
+}
+
+.soft__list {
+  max-width: 900px;
+  margin: 0 auto;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.15rem, 2.2vw, 1.6rem);
+  line-height: 1.6;
+  letter-spacing: -0.01em;
   color: var(--text-primary);
-  border: 1px solid var(--glass-border);
-  background: rgba(183, 110, 121, 0.06);
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.skill-chip:hover {
-  border-color: var(--gold-500);
-  box-shadow: var(--shadow-gold);
+.soft__list i {
+  font-style: normal;
+  color: var(--gold-400);
+  padding-inline: 0.15em;
 }
 
-.skill-chip__icon {
-  display: inline-flex;
-  color: var(--gold-500);
-  font-size: 1rem;
-}
-
-.soft-skills {
-  padding: 30px;
-}
-
-.soft-skills__tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.soft-skills__tag {
-  padding: 9px 18px;
-  border-radius: 999px;
-  font-size: 0.86rem;
-  color: var(--text-primary);
-  border: 1px solid var(--glass-border);
-  background: rgba(183, 110, 121, 0.06);
-  transition: transform 0.3s ease, border-color 0.3s ease;
-}
-
-.soft-skills__tag:hover {
-  border-color: var(--gold-500);
-}
-
-@media (max-width: 760px) {
-  .skills__grid {
+/* ---------- responsive ---------- */
+@media (max-width: 900px) {
+  .stage {
     grid-template-columns: 1fr;
+  }
+
+  .stack-scene {
+    height: 340px;
+  }
+
+  .stack {
+    margin-top: 20px;
+    scale: 0.78;
+  }
+
+  .stack-scene::after {
+    bottom: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plate,
+  .plate__top,
+  .layer__name,
+  .sticker {
+    transition: none;
   }
 }

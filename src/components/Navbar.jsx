@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
 import { personal } from "../data/content";
 import "./Navbar.css";
 
@@ -43,15 +42,9 @@ export default function Navbar() {
   return (
     <header className={`navbar ${scrolled ? "navbar--scrolled" : ""}`}>
       <div className="container navbar__inner">
-        <motion.a
-          href="#home"
-          className="navbar__logo"
-          whileHover={{ rotate: 8, scale: 1.08 }}
-          whileTap={{ scale: 0.95 }}
-          transition={{ type: "spring", stiffness: 300, damping: 12 }}
-        >
-          {personal.initials}
-        </motion.a>
+        <a href="#home" className="navbar__logo" aria-label={`${personal.name} — home`}>
+          <img src="/logo.webp" alt="" className="navbar__logo-img" />
+        </a>
 
         <nav className={`navbar__links ${menuOpen ? "navbar__links--open" : ""}`}>
           {LINKS.map((link) => (

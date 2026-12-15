@@ -1,3 +1,12 @@
+/* hero already ends with its own breathing room (scroll cue), so trim the top gap */
+.about {
+  padding-block: clamp(24px, 4vw, 48px) clamp(20px, 3vw, 32px);
+}
+
+.about .section-head {
+  margin-bottom: 40px;
+}
+
 .about__text {
   max-width: 760px;
   margin: 0 auto 48px;
@@ -19,40 +28,118 @@
   margin-bottom: 18px;
 }
 
+/* one deep-rose panel, four columns split by hairlines */
 .about__stats {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
+  padding: 40px 8px;
+  border-radius: 28px;
+  background: linear-gradient(135deg, #b76e79 0%, #8f4a57 55%, #6e3340 100%);
+  box-shadow: 0 24px 48px rgba(110, 51, 64, 0.28);
+}
+
+/* decorative light rings in the corners */
+.about__stats::before,
+.about__stats::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  z-index: -1;
+}
+.about__stats::before {
+  width: 260px;
+  height: 260px;
+  top: -130px;
+  left: -60px;
+}
+.about__stats::after {
+  width: 320px;
+  height: 320px;
+  bottom: -190px;
+  right: -40px;
+  box-shadow: 0 0 0 40px rgba(255, 255, 255, 0.04);
 }
 
 .stat-card {
-  padding: 28px 20px;
-  text-align: center;
+  position: relative;
+  padding: 8px 24px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.stat-card + .stat-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10%;
+  height: 80%;
+  width: 1px;
+  background: linear-gradient(transparent, rgba(255, 255, 255, 0.35), transparent);
+}
+
+.stat-card__icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #fff;
+  font-size: 1.15rem;
+  margin-bottom: 10px;
+  transition: transform 0.35s ease, background 0.35s ease;
+}
+
+.stat-card:hover .stat-card__icon {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.28);
 }
 
 .stat-card__value {
-  font-family: var(--font-heading);
-  font-size: 2.2rem;
-  font-weight: 800;
-  color: var(--gold-500);
+  font-family: var(--font-body);
+  font-size: clamp(2.4rem, 4vw, 3.4rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
 }
 
 .stat-card__label {
-  font-size: 0.85rem;
-  color: var(--text-muted);
+  max-width: 16ch;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.78);
 }
 
 @media (max-width: 860px) {
   .about__stats {
     grid-template-columns: 1fr 1fr;
+    row-gap: 32px;
+  }
+
+  /* hairline only between the two columns, not before the first of each row */
+  .stat-card:nth-child(odd)::before {
+    display: none;
   }
 }
 
 @media (max-width: 480px) {
-  .stat-card__value {
-    font-size: 1.8rem;
+  .about__stats {
+    padding: 32px 4px;
+  }
+
+  .stat-card {
+    padding: 8px 12px;
   }
 }

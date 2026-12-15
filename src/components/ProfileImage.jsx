@@ -1,48 +1,45 @@
-import { motion } from "framer-motion";
 import { FaReact, FaJava } from "react-icons/fa";
 import { SiAngular, SiMongodb } from "react-icons/si";
 import { personal } from "../data/content";
 import "./ProfileImage.css";
 
+// one icon per quarter of the circle: top, right, bottom, left
 const ORBIT_ICONS = [
-  { Icon: FaReact, style: { top: "-6%", left: "50%" } },
-  { Icon: SiAngular, style: { top: "50%", left: "104%" } },
-  { Icon: FaJava, style: { top: "104%", left: "50%" } },
-  { Icon: SiMongodb, style: { top: "50%", left: "-6%" } },
+  { Icon: FaReact, label: "React", angle: 0 },
+  { Icon: SiAngular, label: "Angular", angle: 90 },
+  { Icon: FaJava, label: "Java", angle: 180 },
+  { Icon: SiMongodb, label: "MongoDB", angle: 270 },
 ];
 
 export default function ProfileImage() {
   return (
     <div className="profile-photo">
-      <motion.div
-        className="profile-photo__ring"
-        animate={{ rotate: 360 }}
-        transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
-      />
+      <div className="profile-photo__ring" aria-hidden="true" />
+
       <div className="profile-photo__frame">
         <img
-          src="/coder-girl.svg"
+          src="/hero.webp"
           alt={`${personal.name} — illustration of a developer working on a laptop`}
           className="profile-photo__img"
+          width="800"
+          height="800"
         />
       </div>
 
-      {ORBIT_ICONS.map(({ Icon, style }, i) => (
-        <motion.span
-          key={i}
-          className="profile-photo__badge"
-          style={style}
-          initial={{ opacity: 0, scale: 0.6 }}
-          animate={{ opacity: 1, scale: 1, y: [0, -8, 0] }}
-          transition={{
-            opacity: { duration: 0.5, delay: 0.6 + i * 0.12 },
-            scale: { duration: 0.5, delay: 0.6 + i * 0.12 },
-            y: { duration: 3 + i * 0.4, repeat: Infinity, ease: "easeInOut", delay: i * 0.3 },
-          }}
-        >
-          <Icon />
-        </motion.span>
-      ))}
+      {/* the whole track turns; each badge turns back so its icon stays upright */}
+      <div className="profile-photo__orbit" aria-hidden="true">
+        {ORBIT_ICONS.map(({ Icon, label, angle }) => (
+          <span
+            key={label}
+            className="profile-photo__slot"
+            style={{ "--angle": `${angle}deg` }}
+          >
+            <span className="profile-photo__badge" title={label}>
+              <Icon />
+            </span>
+          </span>
+        ))}
+      </div>
     </div>
   );
 }
