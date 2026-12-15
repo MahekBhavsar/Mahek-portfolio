@@ -14,7 +14,7 @@ export const personal = {
     "Angular Developer",
   ],
   tagline:
-    "I build clean, functional web applications across the stack — from pixel-perfect React & Angular interfaces to Java, Node.js and MongoDB-backed services.",
+    "I create digital experiences through creative thinking and full-stack development. From polished React and Angular interfaces to reliable Java, Node.js and MongoDB-powered services, I build applications that solve real problems.",
   bioParagraphs: [
     "Hi, I'm Mahek Bhavsar, a passionate software developer and BCA graduate with a strong interest in frontend development, modern web technologies, and creating intuitive digital experiences.",
     "I have professional experience as an Associate Programmer at Uffizio Technology Pvt. Ltd., and hands-on frontend development experience through my Angular internship at TAG97, where I worked with Angular, TypeScript, reusable components, routing, responsive interfaces, and collaborative development workflows.",
@@ -58,6 +58,7 @@ export const experience = [
     period: "March 2026 — Present",
     duration: "~7 months",
     current: true,
+    tech: ["JavaScript", "Java"],
     points: [
       "Developing and maintaining live tracking and live streaming features for a GPS fleet-management platform.",
       "Building real-time, data-heavy UI in JavaScript backed by Java services.",
@@ -70,6 +71,7 @@ export const experience = [
     period: "Dec 2025 — Jan 2026",
     duration: "120 hours",
     current: false,
+    tech: ["Angular", "Git & GitHub"],
     points: [
       "Developed and maintained frontend modules using Angular, covering components, data binding, services, routing and reusable, responsive UI.",
       "Built the complete frontend for an Online Internship Management System, focusing on usability and performance.",
@@ -81,19 +83,23 @@ export const experience = [
 
 export const achievements = [
   {
+    type: "Research",
     title:
       "Published & presented an international research paper — \"From Data to Decisions: AI's Role in Predicting Consumer Behavior\"",
     meta: "Pathway of Progress — AFTBIS-2025 Conference, Valsad (pp. 410–422), under the guidance of Dr. Snehal K. Joshi",
   },
   {
+    type: "Certification",
     title: "Certifications (Great Learning)",
     meta: "Object-Oriented Programming (OOP) Concepts · SQL · AI in Digital Marketing",
   },
   {
+    type: "School",
     title: "Ranked 1st in School — HSC (12th Grade)",
     meta: "Gujarat Board · 89%",
   },
   {
+    type: "School",
     title: "SSC (10th Grade)",
     meta: "Gujarat Board · 88%",
   },
@@ -120,18 +126,21 @@ export const education = {
 
 export const projects = [
   {
+    kind: "Full-stack system",
     title: "Nagar Palika Property Tax Payment System",
     description:
       "A full-stack system for a Municipal Authority (Nagarpalika) to automate property tax assessment, calculation and bill generation — built in two parallel stacks: MERN (React, Node.js/Express, MongoDB) and PHP/MySQL.",
     tech: ["React", "Node.js", "MongoDB", "PHP", "MySQL"],
   },
   {
+    kind: "Full-stack system",
     title: "Employee Leave Management System",
     description:
       "A full-stack system for employees to apply for leave and track approval status, with manager-side views for approving/rejecting requests and monitoring leave balances.",
     tech: ["Angular", "Java", "MongoDB"],
   },
   {
+    kind: "Web application",
     title: "College Timetable Management System",
     description:
       "An application to generate and manage class timetables for departments and faculty, reducing scheduling conflicts and giving students a clear, up-to-date view of their schedule.",

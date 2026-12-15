@@ -30,6 +30,8 @@
   --font-accent: "Cormorant Garamond", Georgia, serif;
   --font-script: "Alex Brush", cursive;
   --font-body: "Poppins", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Poppins", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
 
   --container-width: 1160px;
   --section-pad-y: clamp(64px, 10vw, 120px);

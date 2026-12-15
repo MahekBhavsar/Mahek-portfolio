@@ -142,22 +142,25 @@
 }
 
 .hero__socials a {
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  border: 1px solid var(--glass-border);
-  color: var(--gold-500);
-  font-size: 1.1rem;
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  background: #fff;
+  border: 1px solid rgba(156, 85, 96, 0.45);
+  color: var(--gold-600);
+  font-size: 1.15rem;
+  box-shadow: 0 4px 12px rgba(156, 85, 96, 0.14);
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .hero__socials a:hover {
-  transform: translateY(-4px);
-  border-color: var(--gold-500);
-  box-shadow: var(--shadow-gold);
+  transform: translateY(-2px);
+  background: var(--gold-600);
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(156, 85, 96, 0.3);
 }
 
 .hero__photo {

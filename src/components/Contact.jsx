@@ -1,10 +1,18 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FiMail, FiDownload, FiCopy, FiCheck } from "react-icons/fi";
+import { FiArrowUpRight, FiCheck, FiCopy, FiDownload } from "react-icons/fi";
 import { FaLinkedinIn, FaGithub } from "react-icons/fa";
 import { personal } from "../data/content";
-import MagneticButton from "./MagneticButton";
 import "./Contact.css";
+
+// "https://linkedin.com/in/x" -> "linkedin.com/in/x"
+const display = (url) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+
+const LINKS = [
+  { label: "LinkedIn", href: personal.linkedin, Icon: FaLinkedinIn, handle: display(personal.linkedin), external: true },
+  { label: "GitHub", href: personal.github, Icon: FaGithub, handle: display(personal.github), external: true },
+  { label: "Resume", href: personal.resumeUrl, Icon: FiDownload, handle: "Download PDF", download: true },
+];
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
@@ -15,92 +23,86 @@ export default function Contact() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      // clipboard API unavailable — user can still select the text manually
+      // clipboard API unavailable — the address is still a visible, selectable mailto link
     }
   };
 
   return (
     <section id="contact" className="section contact">
       <div className="container">
-        <div className="section-head">
-          <span className="section-eyebrow">Get In Touch</span>
-          <h2 className="section-title">
-            Let's <span>Connect</span>
-          </h2>
-          <p className="section-subtitle">
-            Open to new opportunities and collaborations — feel free to reach out.
-          </p>
-        </div>
-
         <motion.div
-          className="contact__card glass"
-          initial={{ opacity: 0, y: 24 }}
+          className="cta"
+          initial={{ opacity: 0, y: 32 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.6 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.7, ease: [0.2, 0.7, 0.2, 1] }}
         >
-          <div className="contact__email">
-            <span className="contact__email-icon">
-              <FiMail />
+          <div className="cta__main">
+            <span className="cta__label">
+              <i aria-hidden="true" /> Get in touch
             </span>
-            <span className="contact__email-text">{personal.email}</span>
-            <motion.button
-              className="contact__copy"
-              onClick={handleCopy}
-              aria-label="Copy email"
-              whileHover={{ scale: 1.12 }}
-              whileTap={{ scale: 0.9 }}
-            >
-              <AnimatePresence mode="wait" initial={false}>
-                {copied ? (
+            <h2 className="cta__title">
+              Let's <span>Connect</span>
+            </h2>
+            <p className="cta__sub">
+              Open to new opportunities and collaborations — feel free to reach out.
+            </p>
+
+            <div className="cta__mail">
+              <a className="cta__email" href={`mailto:${personal.email}`}>
+                <span className="cta__email-text">{personal.email}</span>
+                <FiArrowUpRight aria-hidden="true" />
+              </a>
+              <button type="button" className="cta__copy" onClick={handleCopy} aria-live="polite">
+                <AnimatePresence mode="wait" initial={false}>
                   <motion.span
-                    key="check"
-                    initial={{ scale: 0.5, opacity: 0, rotate: -90 }}
-                    animate={{ scale: 1, opacity: 1, rotate: 0 }}
-                    exit={{ scale: 0.5, opacity: 0 }}
-                    transition={{ duration: 0.2 }}
+                    key={copied ? "done" : "copy"}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.18 }}
                   >
-                    <FiCheck />
+                    {copied ? <FiCheck aria-hidden="true" /> : <FiCopy aria-hidden="true" />}
+                    {copied ? "Copied" : "Copy email"}
                   </motion.span>
-                ) : (
-                  <motion.span
-                    key="copy"
-                    initial={{ scale: 0.5, opacity: 0, rotate: 90 }}
-                    animate={{ scale: 1, opacity: 1, rotate: 0 }}
-                    exit={{ scale: 0.5, opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <FiCopy />
-                  </motion.span>
-                )}
-              </AnimatePresence>
-            </motion.button>
+                </AnimatePresence>
+              </button>
+            </div>
           </div>
 
-          <div className="contact__actions">
-            <MagneticButton href={`mailto:${personal.email}`} className="btn btn-primary">
-              <FiMail /> Email Me
-            </MagneticButton>
-            <MagneticButton
-              href={personal.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              className="btn btn-outline"
-            >
-              <FaLinkedinIn /> LinkedIn
-            </MagneticButton>
-            <MagneticButton
-              href={personal.github}
-              target="_blank"
-              rel="noreferrer"
-              className="btn btn-outline"
-            >
-              <FaGithub /> GitHub
-            </MagneticButton>
-            <MagneticButton href={personal.resumeUrl} download className="btn btn-outline">
-              <FiDownload /> Resume
-            </MagneticButton>
+          {/* the logo's four-point star, drawn large and slowly turning */}
+          <div className="cta__art" aria-hidden="true">
+            <svg viewBox="0 0 200 200">
+              <circle cx="100" cy="100" r="96" />
+              <circle cx="100" cy="100" r="66" />
+              <path
+                className="cta__star"
+                d="M100 20C106 70 130 94 180 100 130 106 106 130 100 180 94 130 70 106 20 100 70 94 94 70 100 20Z"
+              />
+            </svg>
           </div>
+
+          <ul className="cta__links">
+            {LINKS.map(({ label, href, Icon, handle, external, download }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  target={external ? "_blank" : undefined}
+                  rel={external ? "noreferrer" : undefined}
+                  download={download ? "" : undefined}
+                >
+                  <span className="cta__icon" aria-hidden="true">
+                    <Icon />
+                  </span>
+                  <span className="cta__link-text">
+                    <strong>{label}</strong>
+                    <small>{handle}</small>
+                  </span>
+                  <FiArrowUpRight className="cta__go" aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
         </motion.div>
       </div>
     </section>

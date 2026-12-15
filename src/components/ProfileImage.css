@@ -1,27 +1,19 @@
 .profile-photo {
+  --orbit-size: 44px;
+  --orbit-time: 22s;
+
   position: relative;
   width: clamp(220px, 26vw, 320px);
   height: clamp(220px, 26vw, 320px);
   margin-inline: auto;
 }
 
+/* thin static ring the icons travel along */
 .profile-photo__ring {
   position: absolute;
-  inset: -14px;
+  inset: -26px;
   border-radius: 50%;
-  background: conic-gradient(
-    from 0deg,
-    var(--gold-500),
-    transparent 25%,
-    transparent 50%,
-    var(--gold-500) 75%,
-    var(--gold-500)
-  );
-  padding: 3px;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0.85;
+  border: 1px dashed rgba(183, 110, 121, 0.45);
 }
 
 .profile-photo__frame {
@@ -30,46 +22,86 @@
   height: 100%;
   border-radius: 50%;
   overflow: hidden;
-  background: radial-gradient(circle at 35% 30%, var(--navy-700), var(--navy-950));
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--shadow-gold);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  border: 3px solid #fff;
+  box-shadow: 0 16px 40px rgba(156, 85, 96, 0.28);
 }
 
 .profile-photo__img {
-  width: 86%;
-  height: 86%;
-  object-fit: contain;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- orbit ---------- */
+.profile-photo__orbit {
+  position: absolute;
+  inset: -26px;
+  border-radius: 50%;
+  animation: orbitTurn var(--orbit-time) linear infinite;
+  pointer-events: none;
+}
+
+/* each slot sits at a quarter of the circle: rotate out, translate to the rim */
+.profile-photo__slot {
+  position: absolute;
+  inset: 0;
+  transform: rotate(var(--angle));
 }
 
 .profile-photo__badge {
   position: absolute;
-  width: 42px;
-  height: 42px;
-  margin: -21px;
+  top: 0;
+  left: 50%;
+  width: var(--orbit-size);
+  height: var(--orbit-size);
+  margin: calc(var(--orbit-size) / -2) 0 0 calc(var(--orbit-size) / -2);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--navy-800);
-  border: 1px solid var(--glass-border);
-  color: var(--gold-500);
-  font-size: 1.1rem;
-  box-shadow: var(--shadow-gold);
+  font-size: 1.2rem;
+  color: var(--gold-600);
+  background: #fff;
+  border: 1px solid rgba(183, 110, 121, 0.35);
+  box-shadow: 0 8px 18px rgba(156, 85, 96, 0.25);
+  /* undo the slot angle, then the orbit's own turn, so the icon never tilts */
+  transform: rotate(calc(var(--angle) * -1));
+  animation: orbitCounter var(--orbit-time) linear infinite;
+}
+
+@keyframes orbitTurn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitCounter {
+  from {
+    transform: rotate(calc(var(--angle) * -1));
+  }
+  to {
+    transform: rotate(calc(var(--angle) * -1 - 360deg));
+  }
 }
 
 @media (max-width: 760px) {
   .profile-photo {
+    --orbit-size: 36px;
+
     width: 200px;
     height: 200px;
   }
 
   .profile-photo__badge {
-    width: 34px;
-    height: 34px;
-    margin: -17px;
-    font-size: 0.9rem;
+    font-size: 1rem;
+  }
+}
+
+/* keep the icons in place for people who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  .profile-photo__orbit,
+  .profile-photo__badge {
+    animation: none;
   }
 }
